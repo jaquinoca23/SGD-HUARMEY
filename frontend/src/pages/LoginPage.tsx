@@ -34,38 +34,42 @@ export function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#8b3d56] via-[#70233f] to-[#4e172d] p-4 sm:p-8">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-40 h-96 w-96 rounded-full bg-rose-200/10 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -right-24 h-[30rem] w-[30rem] rounded-full bg-black/10 blur-3xl" />
-      <div className="relative grid w-full max-w-6xl items-center gap-5 md:grid-cols-[minmax(260px,0.95fr)_minmax(380px,1.05fr)] md:gap-10">
-        <div className="flex min-h-[190px] items-center justify-center rounded-3xl border border-white/20 bg-white/10 p-2 shadow-xl backdrop-blur-sm sm:min-h-[240px] sm:p-3 md:min-h-[570px]">
-          <img
-            src="/images/SGD.png"
-            alt="Personaje del Sistema de Gestión Documental de Huarmey"
-            className="h-[190px] w-full rounded-2xl object-contain sm:h-[240px] md:h-[550px]"
-          />
-        </div>
-        <div className="card w-full rounded-3xl border-white/60 p-6 shadow-2xl sm:p-9">
-          <div className="mb-6 border-b border-slate-100 pb-5">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#8b3d56]">Acceso institucional</p>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">HUARMY SGD</h1>
-            <p className="mt-1.5 text-sm text-slate-500">{config.institutionName}</p>
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f4f6f8] px-4 py-8 sm:px-8">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-2 bg-[#70233f]" />
+      <div className="grid w-full max-w-6xl overflow-hidden rounded-2xl bg-white shadow-[0_24px_80px_-30px_rgba(15,23,42,0.28)] md:min-h-[620px] md:grid-cols-[0.92fr_1.08fr]">
+        <section className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#70233f] to-[#45172b] p-10 md:flex lg:p-12">
+          <div aria-hidden="true" className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
+          <div className="relative z-10 flex items-center gap-3 text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/10" aria-hidden="true">SGD</div>
+            <div><p className="text-sm font-semibold tracking-wide">HUARMY SGD</p><p className="text-xs text-white/65">Gestión documental</p></div>
           </div>
-          <p className="mb-6 text-sm leading-6 text-slate-600">Sistema de gestión documental. Ingrese con su usuario institucional.</p>
-          <form onSubmit={submit} className="space-y-5">
-            {error && <Alert>{error}</Alert>}
-            <Field label="Usuario">
-              <input className="input rounded-lg px-3.5 py-2.5 focus:border-[#8b3d56] focus:ring-[#8b3d56]" autoComplete="username" required autoFocus value={username} onChange={(e) => setUsername(e.target.value)} />
-            </Field>
-            <Field label="Contraseña">
-              <input className="input rounded-lg px-3.5 py-2.5 focus:border-[#8b3d56] focus:ring-[#8b3d56]" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-            </Field>
-            <button type="submit" className="btn w-full rounded-lg bg-[#70233f] py-3 font-semibold text-white shadow-sm transition hover:bg-[#5b1b33] focus:ring-[#8b3d56]" disabled={busy}>
-              {busy ? "Ingresando…" : "Ingresar"}
-            </button>
-          </form>
-        </div>
+          <div className="relative z-10 flex flex-1 items-center justify-center py-5">
+            <img src="/images/SGD.png" alt="Personaje del Sistema de Gestión Documental de Huarmey" className="max-h-[390px] w-full object-contain drop-shadow-2xl" />
+          </div>
+          <div className="relative z-10 max-w-sm text-white">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-200">Municipalidad Provincial</p>
+            <p className="mt-2 text-lg font-medium">{config.institutionName}</p>
+            <p className="mt-2 text-sm leading-6 text-white/65">Plataforma institucional para la gestión segura y ordenada de documentos.</p>
+          </div>
+        </section>
+        <section className="flex items-center justify-center px-6 py-10 sm:px-12 md:px-12 lg:px-16">
+          <div className="w-full max-w-md">
+            <div className="mb-8">
+              <div className="mb-7 flex items-center gap-3 md:hidden"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#70233f] text-sm font-bold text-white">H</div><span className="text-sm font-semibold text-slate-800">HUARMY SGD</span></div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#8b3d56]">Acceso institucional</p>
+              <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Bienvenido</h1>
+              <p className="mt-2 text-sm leading-6 text-slate-500">Ingrese sus credenciales institucionales para continuar.</p>
+            </div>
+            <form onSubmit={submit} className="space-y-5">
+              {error && <Alert>{error}</Alert>}
+              <Field label="Usuario"><input className="input mt-1 rounded-lg px-3.5 py-3 focus:border-[#8b3d56] focus:ring-[#8b3d56]" autoComplete="username" required autoFocus value={username} onChange={(e) => setUsername(e.target.value)} /></Field>
+              <Field label="Contraseña"><input className="input mt-1 rounded-lg px-3.5 py-3 focus:border-[#8b3d56] focus:ring-[#8b3d56]" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+              <button type="submit" className="btn mt-1 w-full rounded-lg bg-[#70233f] py-3.5 font-semibold text-white shadow-sm transition hover:bg-[#5b1b33] focus:ring-[#8b3d56]" disabled={busy}>{busy ? "Ingresando…" : "Ingresar"}</button>
+            </form>
+            <div className="mt-8 flex items-center justify-center gap-2 border-t border-slate-100 pt-5 text-xs text-slate-400">Acceso protegido · Uso institucional</div>
+          </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
